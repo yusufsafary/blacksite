@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://blacksite.bond/sitemap.xml
