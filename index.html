@@ -6,7 +6,7 @@
 <meta property="og:image" content="https://blacksite.bond/img/og.png">
 <link rel="icon" href="/img/logo-512.png" sizes="512x512">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="stylesheet" href="/css/style.css?v=1"></head><body>
+<link rel="stylesheet" href="/css/style.css?v=2"></head><body>
 <div class="holes"></div>
 <div class="tabs"><a href="/#dossier">DOSSIER</a><a href="/#signals">SIGNALS</a><a href="/#verdict">VERDICT</a></div>
 <div class="wrap">
@@ -21,9 +21,12 @@
 <h1>BLACK<br>SITE <span class="chip">$NOIR</span></h1>
 <p class="lede">Your private agent reads Ink before you trade.</p>
 <p class="sub">Hold $NOIR. Open one dossier each day: suspicious launches, smart wallets, clone risk and real exit liquidity, drawn only from public onchain record.</p>
-<button class="btn" id="declassify">DECLASSIFY TODAY'S DOSSIER →</button>
-<a class="btn ghost" href="/tokenomics">$NOIR SOON</a>
-<p class="note">Clearance stamps on this device: <b id="stampCount">0</b>. Clearance rises with each daily stamp. No yield promised.</p>
+<div class="cta-row"><button class="btn" id="declassify">DECLASSIFY TODAY'S DOSSIER →</button>
+<a class="btn ghost" href="/tokenomics">$NOIR SOON</a></div>
+<div class="clearance"><div class="clearance-head"><span>CLEARANCE</span><b id="rankName">RECRUIT</b></div>
+<div class="meter"><i id="stampMeter"></i></div>
+<p class="note">Stamps on this device: <b id="stampCount">0</b> · next rank at <b id="nextRank">7</b> stamps. No yield promised.</p></div>
+<button class="btn share" id="shareDossier">COPY TODAY'S VERDICT</button>
 </div>
 <article class="memo" id="memo">
 <h2><span>MEMORANDUM FOR RECORD</span><span>NOIR-001</span></h2>
@@ -40,6 +43,7 @@
 <div class="sig"><b>02</b><div><h3>EXIT REALITY</h3><p id="sigThin">Measuring cash side against volume…</p></div></div>
 <div class="sig"><b>03</b><div><h3>ATTENTION</h3><p id="sigTop">Ranking 24h volume…</p></div></div>
 </div>
+<div class="verdict-strip"><span>VERDICT</span><b id="verdictLine">Sealed until declassified.</b></div>
 <div class="barcode"></div><div class="stamp">DECLASSIFIED</div>
 <p class="fileline" style="text-align:right">PAGE 01 / 01</p>
 </article></div>
@@ -76,4 +80,4 @@
 <div><h4>CONTRACTS</h4><a href="https://explorer.inkonchain.com" rel="noopener">Ink Explorer</a><a href="/docs">Contract status</a><a href="/llms.txt">llms.txt</a><a href="/skill.md">Agent skill</a></div>
 </div></footer></div>
 <div class="dock"><a href="/#dossier">DOSSIER</a><a href="/#signals">SIGNALS</a><a href="/tokenomics">$NOIR</a><a href="/docs">DOCS</a></div>
-<script src="/js/app.js?v=1"></script></body></html>
+<script src="/js/app.js?v=2"></script></body></html>
