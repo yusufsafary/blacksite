@@ -24,6 +24,11 @@ async function dossier(){
   $("#liveStamp").textContent="DEMO DOSSIER · REAL INK SNAPSHOT · CACHED 3 HOURS";
  }catch(e){$("#liveStamp").textContent="DEMO DOSSIER · FEED RESTING · RETRY SOON"}
 }
+
+function rank(n){return n>=90?["DIRECTOR",90]:n>=30?["HANDLER",90]:n>=7?["OPERATIVE",30]:["RECRUIT",7]}
+function paintStamps(){const s=JSON.parse(localStorage.getItem("noir_stamps")||"[]");const c=$("#stampCount");if(c)c.textContent=s.length;
+ const [r,next]=rank(s.length);const rn=$("#rankName");if(rn)rn.textContent=r;const nx=$("#nextRank");if(nx)nx.textContent=next;
+ const m=$("#stampMeter");if(m)m.style.width=Math.min(100,s.length/next*100)+"%"}
 document.addEventListener("DOMContentLoaded",()=>{
  const btn=$("#declassify"),memo=$("#memo");
  if(btn)btn.addEventListener("click",()=>{
@@ -31,8 +36,9 @@ document.addEventListener("DOMContentLoaded",()=>{
   const today=new Date().toISOString().slice(0,10);
   let s=JSON.parse(localStorage.getItem("noir_stamps")||"[]");
   if(!s.includes(today)){s.push(today);localStorage.setItem("noir_stamps",JSON.stringify(s))}
-  const c=$("#stampCount"); if(c)c.textContent=s.length;
+  paintStamps();const v=$("#verdictLine");if(v)v.textContent="Verify contracts. Respect thin exits. Attention is concentrated.";
  });
- const c=$("#stampCount"); if(c)c.textContent=JSON.parse(localStorage.getItem("noir_stamps")||"[]").length;
+ paintStamps();
+ const sh=$("#shareDossier");if(sh)sh.addEventListener("click",async()=>{const t="BLACKSITE dossier: verify contracts, respect thin exits, attention is concentrated. blacksite.bond";try{await navigator.clipboard.writeText(t);sh.textContent="VERDICT COPIED"}catch(e){sh.textContent=t}});
  dossier();
 });
